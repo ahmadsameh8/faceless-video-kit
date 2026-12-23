@@ -1,0 +1,53 @@
+{
+  "slug": "idea-en",
+  "lang": "en",
+  "voice": { "provider": "edge", "name": "en-US-AvaNeural", "rate": "+6%" },
+  "label": "Study tip",
+  "cover": {
+    "badge": "BEFORE YOU STUDY",
+    "headline": "Move your phone first"
+  },
+  "image_style": "Realistic photo, night, warm light, sharp focus.",
+  "scenes": [
+    {
+      "type": "hook_image",
+      "say": "You sat down an hour ago. You have read one page.",
+      "headline": "Don't study with your phone here",
+      "prompt": "An open book on a desk at night, seen from close up."
+    },
+    {
+      "type": "image",
+      "say": "It lights up. You look for one second, and you lose your place.",
+      "prompt": "A hand holding a smartphone with a glowing blue screen, an open book behind it.",
+      "zoom": 1.2
+    },
+    {
+      "type": "text",
+      "say": "So tonight, leave it in another room. Not face down. Another room.",
+      "text": "Not face down. Another room."
+    },
+    {
+      "type": "list",
+      "say": "Then keep three things. One book, one timer, one page.",
+      "title": "On your desk",
+      "items": [
+        "One book",
+        "One timer",
+        "x Your phone"
+      ]
+    },
+    {
+      "type": "cta",
+      "say": "Send this to the friend you study with.",
+      "text": "Send this to the friend you study with"
+    }
+  ],
+  "post": {
+    "caption": "An hour at the desk, one page read.\nMoving the phone is easier than ignoring it.\nTry it for one chapter tonight.\nWhere does your phone sit when you study?",
+    "hashtags": [
+      "#studytips",
+      "#studywithme",
+      "#focus"
+    ]
+  }
+}

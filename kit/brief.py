@@ -11,8 +11,9 @@ NEEDS = {
     "hook_split": ["headline", "bad", "good"],
     "hook_message": ["headline", "sender", "message"],
     "hook_strike": ["headline", "line"],
+    "hook_image": ["headline"],
     "clip": ["src"],
-    "image": ["src"],
+    "image": [],
     "before_after": ["before", "after"],
     "list": ["items"],
     "text": ["text"],
@@ -42,7 +43,9 @@ def load(project: Path) -> dict:
             problems.append(f"scene {n}: unknown type {kind!r}. Use one of: {', '.join(NEEDS)}")
             continue
         problems += [f"scene {n} ({kind}): missing {k!r}" for k in NEEDS[kind] if not s.get(k)]
-        if kind in ("clip", "image") and s.get("src") and not (project / s["src"]).exists():
+        if kind in ("image", "hook_image") and not (s.get("src") or s.get("prompt")):
+            problems.append(f'scene {n} ({kind}): needs "prompt" (AI makes the picture) or "src" (your own picture)')
+        if kind in ("clip", "image", "hook_image") and s.get("src") and not (project / s["src"]).exists():
             problems.append(f"scene {n} ({kind}): file not found: {s['src']}")
         if s.get("say"):
             if silent:

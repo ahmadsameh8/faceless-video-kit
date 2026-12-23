@@ -34,7 +34,38 @@ A prompt shape that works:
 
 > Vertical 9:16. [One subject] [one action] in [place]. [Camera: slow push in / handheld]. [Light]. Realistic. No text, no logos.
 
-**AI images** work the same way with `"type": "image"`. The kit adds slow camera movement. **Free stock video** (Pexels, Pixabay) is often faster than generating a clip.
+**Free stock video** (Pexels, Pixabay) is often faster than generating a clip.
+
+## AI pictures
+
+Give an `image` or `hook_image` scene a `prompt`. Then choose one way to get the picture:
+
+**By hand, with a chat app (free, and the best quality).** Run `sheet`. The kit writes `out/pictures.md` with a ready prompt and a file name for each picture. Paste the prompts into Gemini or ChatGPT, then save each picture under the given name. Free accounts usually include some pictures each day, and the limits change.
+
+**Automatic, with Cloudflare Workers AI (free daily allowance).**
+
+1. Create a free Cloudflare account, open **Workers AI**, choose **Use REST API** and create a token.
+2. Set both values in the terminal you will use. Never save them in a file in this folder.
+
+   Mac or Linux:
+
+   ```bash
+   export CLOUDFLARE_ACCOUNT_ID="your-account-id"
+   export CLOUDFLARE_API_TOKEN="your-token"
+   ```
+
+   Windows:
+
+   ```bat
+   set CLOUDFLARE_ACCOUNT_ID=your-account-id
+   set CLOUDFLARE_API_TOKEN=your-token
+   ```
+
+3. Run `sheet` or `render` as usual. These pictures are square, so they suit `image` scenes better than `hook_image`.
+
+Services that need no account at all were tested for this kit and left out: the pictures ignored the prompt, carried a watermark, or took over half an hour.
+
+Look at every picture before you post. AI still draws strange hands, clocks and screens.
 
 ## Voice options
 

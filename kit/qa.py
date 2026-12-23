@@ -63,6 +63,8 @@ def check(b: dict, brand: dict, times: list, frozen: list) -> bool:
     for n, (s, (a, z)) in enumerate(zip(b["scenes"], times), 1):
         if z - a > 7 and s["type"] not in ("clip", "list"):
             add("WARN", f"Scene {n} holds for {z - a:.1f}s", "split it: change the picture every 2-4s")
+    if any(s.get("prompt") for s in b["scenes"]):
+        add("NOTE", "This video has AI images", "turn on the AI-generated label when you post")
     for level, name, note in rows:
         print(f"  {level}  {name}" + (f"  ({note})" if note else ""))
     (b["out"] / "qa.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")

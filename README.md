@@ -12,7 +12,7 @@ It is built for ordinary laptops. There is no graphics card, no local AI model, 
 | Memory while rendering | about 500 MB |
 | Time for a 15-second video | 7 s on a fast laptop, 44 s on the same laptop limited to its slow cores |
 | Cost | $0 with the default voice |
-| Needs internet | only to create the voice |
+| Needs internet | only to create the voice and AI pictures |
 
 ## 1. Set it up (once, about 10 minutes)
 
@@ -75,12 +75,29 @@ The `out` folder then holds `final.mp4`, `cover.png`, `sheet.png` and the check 
 
 Every scene and option is explained in [docs/brief-reference.md](docs/brief-reference.md).
 
+## Only have an idea? Start here
+
+You do not need a website, a product or anything to record. The kit can make the pictures too.
+
+1. Paste [prompts/0-from-an-idea.md](prompts/0-from-an-idea.md) into any AI chat and describe your idea in your own words.
+2. Run `python make.py new my-idea`, and replace the text in `projects/my-idea/brief.json` with what the AI wrote.
+3. Run `python make.py sheet projects/my-idea`. It writes a picture list to `out/pictures.md`.
+4. Paste each prompt from that list into the free **Gemini** or **ChatGPT** app, and save the pictures in `projects/my-idea/media` as `scene-1.png`, `scene-2.png` and so on.
+5. Run `python make.py render projects/my-idea`. The voice, movement, captions and sound are added for you.
+
+![The preview of a video made only from an idea, before its two pictures are added](docs/preview-idea.png)
+
+This is the preview of `examples/idea-en`. The grey boxes show where your two pictures go. To skip the copying in step 4, connect a free Cloudflare account and the kit makes the pictures by itself: see [docs/4-light-tools.md](docs/4-light-tools.md#ai-pictures).
+
+In [`config/brand.json`](config/brand.json), `handle` can be a website, a username, or empty (`""`) to show nothing.
+
 ## 4. Let an AI do the writing
 
 The strategy is written so an AI assistant can follow it.
 
+- **Only an idea:** use [prompts/0-from-an-idea.md](prompts/0-from-an-idea.md).
 - **Any chatbot:** paste [prompts/1-pitch-hooks.md](prompts/1-pitch-hooks.md) to get 10 ideas, choose, then paste [prompts/2-write-brief.md](prompts/2-write-brief.md) to get a finished `brief.json`.
-- **A coding agent** (Claude Code, Codex and similar): open this folder and say *"Pitch me 10 videos about ..."*. It reads [AGENTS.md](AGENTS.md) and runs the commands for you.
+- **A coding agent** (OpenCode, Claude Code, Codex and similar): open this folder and say *"Pitch me 10 videos about ..."*, or *"Make a video from this idea: ..."*. It reads [AGENTS.md](AGENTS.md) and runs the commands for you. [OpenCode](https://opencode.ai) includes some free models, which is enough to start. Its picture models are paid, so make the pictures as described above.
 
 You keep two decisions: which ideas get made, and what gets posted.
 
@@ -102,6 +119,7 @@ Read these once, in order. They matter more than the code.
 ## Good to know
 
 - The default voice uses the read-aloud service of Microsoft Edge through the open-source `edge-tts` package. It is free but unofficial: it can fail for a moment (the kit retries), change, or stop. For client or paid work, check Microsoft's terms, or use your own voice or a paid provider.
+- AI services read what you send them, and some free models use it for training. Never put names or private details in a prompt, and check the terms before using results in paid work.
 - Turn on the "AI-generated" label when you post a video with an AI voice or AI footage.
 - Never clone or imitate a real person's voice without their permission.
 

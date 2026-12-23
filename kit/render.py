@@ -291,8 +291,9 @@ class Renderer:
 
     def chips(self, img, sc: dict):
         y = self.s(130)
-        h = self.pill(self.brand["handle"], self.c["ink"], (255, 255, 255))
-        self.pill_at(img, h, self.s(30) + h.size[0] / 2 - self.s(20), y)
+        if self.brand.get("handle"):
+            h = self.pill(self.brand["handle"], self.c["ink"], (255, 255, 255))
+            self.pill_at(img, h, self.s(30) + h.size[0] / 2 - self.s(20), y)
         label = sc.get("label") or self.b.get("label")
         if label:
             p = self.pill(label, blend(self.c["accent"], (255, 255, 255), 0.86), self.c["accent"])
@@ -314,6 +315,17 @@ class Renderer:
         y = self.headline(img, sc["headline"], self.s(360), t, (255, 255, 255)) + self.s(70)
         card = self.text_card(sc["line"], (255, 255, 255), self.c["ink"], self.c["bad"], None, size=66)
         self.put_card(img, card, y, t + 0.08, strike=(t - 0.3) / 0.45)
+
+    def _hook_image(self, img, sc, t, dur, n):
+        """A full-screen picture with the hook on top, darkened so the words stay readable."""
+        self._media(img, {"zoom": 1.15, **sc, "full": True}, t, dur, n, True)
+        img.paste(self.c["ink"], (0, 0), self.cached("scrim", self._scrim))
+        self.headline(img, sc["headline"], self.s(330), t, (255, 255, 255), size=104)
+
+    def _scrim(self) -> Image.Image:
+        small = Image.new("L", (1, 32))
+        small.putdata([round(205 * max(0.12, 1 - y / 17)) for y in range(32)])
+        return small.resize(self.size, Image.BICUBIC)
 
     def _clip(self, img, sc, t, dur, n):
         self._media(img, sc, t, dur, n, False)
@@ -392,7 +404,8 @@ class Renderer:
 
     def _cta(self, img, sc, t, dur, n):
         y = self.headline(img, sc["text"], self.s(620), t, (255, 255, 255), size=84, lines=4)
-        self.pill_at(img, self.pill(self.brand["handle"], (255, 255, 255), self.c["accent"], 44), self.size[0] / 2, y + self.s(110), min(1, max(0, t - 0.25) / 0.1), 0.9 + 0.1 * spring(t - 0.25))
+        if self.brand.get("handle"):
+            self.pill_at(img, self.pill(self.brand["handle"], (255, 255, 255), self.c["accent"], 44), self.size[0] / 2, y + self.s(110), min(1, max(0, t - 0.25) / 0.1), 0.9 + 0.1 * spring(t - 0.25))
 
     # ---------- outputs ----------
     def cover(self) -> Image.Image:
@@ -406,7 +419,8 @@ class Renderer:
             b.draw(ImageDraw.Draw(img), (self.size[0] - b.w) / 2, y, (255, 255, 255))
             if c.get("badge"):
                 self.pill_at(img, self.pill(c["badge"], (255, 255, 255), self.c["ink"], 40), self.size[0] / 2, y - self.s(100))
-            self.pill_at(img, self.pill(self.brand["handle"], self.c["accent"], (255, 255, 255), 34), self.size[0] / 2, y + b.h + self.s(100))
+            if self.brand.get("handle"):
+                self.pill_at(img, self.pill(self.brand["handle"], self.c["accent"], (255, 255, 255), 34), self.size[0] / 2, y + b.h + self.s(100))
         return img
 
     def events(self) -> list:

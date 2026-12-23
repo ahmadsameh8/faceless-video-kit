@@ -66,11 +66,12 @@ def main() -> int:
     if a.command == "new":
         return new(a.project)
 
-    from kit import brief as B, qa, sound, voice
+    from kit import brief as B, images, qa, sound, voice
     from kit.render import Renderer
 
     began = time.time()
     b, brand = B.load(Path(a.project).resolve()), B.brand()
+    images.make(b, final=a.command == "render")
     meta = voice.make(b)
     times = voice.timeline(b, meta)
     draft = a.command == "draft"

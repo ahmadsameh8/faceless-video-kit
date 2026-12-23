@@ -11,6 +11,8 @@ This repository makes faceless vertical videos from one `brief.json` per video. 
 5. **Render.** Run `python make.py render projects/NAME`. Fix every FAIL, and explain any WARN you leave.
 6. **Hand over** the video path and the caption. The person watches it and posts it.
 
+**Only an idea, nothing to record?** Skip pitching. Follow `prompts/0-from-an-idea.md`, use `prompt` for pictures, then run `sheet`. If it says pictures are still to make, show the person the prompts and file names from `out/pictures.md`, and wait until the files are in `media`. Never replace a missing picture with a made-up file. Then continue from step 4, and check that each picture shows what the voice says.
+
 ## Rules
 
 - Never post, schedule or comment for the person.
@@ -22,5 +24,5 @@ This repository makes faceless vertical videos from one `brief.json` per video. 
 
 ## Code
 
-- `make.py` commands, `kit/brief.py` loading, `kit/voice.py` narration and word times, `kit/render.py` drawing, `kit/sound.py` effects and mix, `kit/qa.py` checks.
+- `make.py` commands, `kit/brief.py` loading, `kit/voice.py` narration and word times, `kit/images.py` AI pictures, `kit/render.py` drawing, `kit/sound.py` effects and mix, `kit/qa.py` checks.
 - Keep it light: no browser, no GPU, no local AI models in the default path.
