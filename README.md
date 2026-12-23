@@ -8,7 +8,7 @@ It is built for ordinary laptops. There is no graphics card, no local AI model, 
 
 | | |
 |---|---|
-| Install size | about 70 MB, plus Python |
+| Install size | about 100 MB, plus Python |
 | Memory while rendering | about 500 MB |
 | Time for a 15-second video | 7 s on a fast laptop, 44 s on the same laptop limited to its slow cores |
 | Cost | $0 with the default voice |
