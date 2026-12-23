@@ -2,6 +2,8 @@
 
 Make short vertical videos (TikTok, Reels, Shorts) without showing your face: a strong hook, a natural AI voice, word-by-word captions, sound effects, and a check before you post. English and Arabic both work.
 
+**New here? Follow [START-HERE.md](START-HERE.md).** It is one page, and an AI agent does the technical part.
+
 ![Every scene of the English and Arabic example videos](docs/preview.png)
 
 It is built for ordinary laptops. There is no graphics card, no local AI model, no video editor and no browser involved. You write one text file, and Python and FFmpeg draw the video.
