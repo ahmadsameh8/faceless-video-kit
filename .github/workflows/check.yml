@@ -1,0 +1,31 @@
+name: Check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  silent-video:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+        python: ["3.9", "3.13"]
+        exclude:
+          - { os: ubuntu-latest, python: "3.9" }
+          - { os: macos-latest, python: "3.9" }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements.txt
+      - run: python make.py doctor
+      # No voice here, so this does not depend on an outside service.
+      - run: python make.py render examples/silent
+      - uses: actions/upload-artifact@v7
+        with:
+          name: silent-${{ matrix.os }}-${{ matrix.python }}
+          path: examples/silent/out/sheet.png

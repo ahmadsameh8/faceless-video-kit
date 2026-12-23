@@ -1,0 +1,48 @@
+{
+  "slug": "email-en",
+  "lang": "en",
+  "voice": { "provider": "edge", "name": "en-US-AndrewNeural", "rate": "+8%" },
+  "label": "Email tip",
+  "cover": { "badge": "SPOT THE DIFFERENCE", "headline": "Why nobody answers #1" },
+  "scenes": [
+    {
+      "type": "hook_split",
+      "say": "Both emails want the same thing. Only one gets an answer.",
+      "headline": "Same email. Why only #2 gets a reply?",
+      "bad": "Hi, just following up on this.",
+      "good": "Can you approve the design by Tuesday 3 PM?",
+      "blur": "Tuesday 3 PM?"
+    },
+    {
+      "type": "clip",
+      "say": "Just following up gives the reader nothing to do. So they close it.",
+      "src": "media/compose.mp4",
+      "start": 0,
+      "zoom": 1.45,
+      "spotlight": [0.05, 0.36, 0.72, 0.13]
+    },
+    {
+      "type": "clip",
+      "say": "Delete it. Ask one question, with one day and one time.",
+      "src": "media/compose.mp4",
+      "start": 4.2,
+      "zoom": 1.15,
+      "focus": [0.42, 0.43]
+    },
+    {
+      "type": "before_after",
+      "say": "Now they can answer you with one word.",
+      "before": "Hi, just following up on this.",
+      "after": "Can you approve the design by Tuesday 3 PM?"
+    },
+    {
+      "type": "cta",
+      "say": "Send this to someone still waiting for a reply.",
+      "text": "Send this to someone still waiting for a reply"
+    }
+  ],
+  "post": {
+    "caption": "Three days, no reply.\nA clear question with a day and a time is easier to answer than a reminder.\nTry it on the next email you were going to chase.\nWho do you know that is still waiting?",
+    "hashtags": ["#emailtips", "#worktips", "#productivity"]
+  }
+}

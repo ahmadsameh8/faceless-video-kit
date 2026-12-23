@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.DS_Store
+.env
+# Everything the kit generates
+**/out/
+# Your own videos stay on your computer unless you decide otherwise
+projects/*
+!projects/README.md
+music/*
+!music/README.md

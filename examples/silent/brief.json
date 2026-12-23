@@ -1,0 +1,12 @@
+{
+  "slug": "silent",
+  "lang": "ar",
+  "label": "نصيحة إيميل",
+  "cover": { "badge": "قبل ما تبعت", "headline": "امسح السطر ده" },
+  "scenes": [
+    { "type": "hook_strike", "seconds": 3, "headline": "امسح السطر ده من أي إيميل", "line": "just following up" },
+    { "type": "clip", "seconds": 4, "src": "../email-en/media/compose.mp4", "start": 4.2, "zoom": 1.15, "focus": [0.42, 0.43] },
+    { "type": "list", "seconds": 5, "title": "اكتب بداله", "items": ["سؤال واحد واضح", "يوم وساعة", "x تذكير من غير طلب"] },
+    { "type": "cta", "seconds": 3, "text": "ابعتها لحد لسه مستني رد" }
+  ]
+}

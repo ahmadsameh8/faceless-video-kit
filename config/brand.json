@@ -1,0 +1,16 @@
+{
+  "handle": "yourbrand.example",
+  "colors": {
+    "ink": "#111827",
+    "ink2": "#1E3A8A",
+    "paper": "#F5F7FA",
+    "accent": "#2457E6",
+    "bad": "#D93A3A",
+    "good": "#12805C"
+  },
+  "max_hook_words": 8,
+  "banned": [
+    { "pattern": "guaranteed", "why": "Never promise a result you cannot prove" },
+    { "pattern": "link in bio", "why": "Hard-sell endings cost reach; ask for a share or a comment" }
+  ]
+}
